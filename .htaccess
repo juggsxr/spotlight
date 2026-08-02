@@ -1,0 +1,10 @@
+# Spotlight Awards - Apache Clean URLs (.htaccess)
+
+Options -MultiViews +FollowSymLinks
+RewriteEngine On
+
+# Handle extensionless URLs (e.g. /oauth -> /oauth.php, /admin -> /admin.php)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.+)$ $1.php [L,QSA]

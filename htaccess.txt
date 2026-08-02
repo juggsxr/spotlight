@@ -1,0 +1,17 @@
+# Spotlight Awards - Apache URL Rewriting (.htaccess)
+
+RewriteEngine On
+RewriteBase /
+
+# 1. Redirect /index.php to /
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.php\ HTTP/ [NC]
+RewriteRule ^index\.php$ / [R=301,L]
+
+# 2. Redirect /page.php to /page (External 301 Redirect for Clean URLs)
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^/]+)\.php\ HTTP/ [NC]
+RewriteRule ^([^/]+)\.php$ /$1 [R=301,L]
+
+# 3. Internal Rewrite /page to /page.php (if file exists)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^/]+)$ $1.php [L]
